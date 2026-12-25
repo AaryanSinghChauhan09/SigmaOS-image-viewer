@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 4 source file(s), ~786 LOC + 1 shell script(s), ~76 LOC
 - **Language:** rust · **Maturity:** Beta
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: onboard component to fleet standard (manifest contract, license, status, interconnect) (2026-12-25)
-- **Working tree:** 8 uncommitted change(s)
+- **Last commit:** docs: correct wiki maturity status (2026-12-25)
+- **Working tree:** clean
 
 ## Connection status
 
