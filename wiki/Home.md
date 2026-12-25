@@ -4,7 +4,7 @@ Image metadata engine — decoder-free format detection + header dimensions (PNG
 
 ## Overview
 
-`SigmaOS-image-viewer` is a SigmaOS component repository (tier 1, scaffold maturity).
+`SigmaOS-image-viewer` is a SigmaOS component repository (tier 1, Beta maturity).
 It follows the fleet-wide engineering principles: single responsibility,
 fail-fast errors, secure defaults, AAA-tested code, and SigmaOS identity
 only.
