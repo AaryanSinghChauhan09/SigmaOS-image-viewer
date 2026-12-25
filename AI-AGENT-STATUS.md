@@ -8,28 +8,28 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-image-viewer
 - **Description:** Image viewer component for SigmaOS — raster image display, formats, and basic markup
-- **Implementation:** Rust — 1 source file(s), ~16 LOC + 1 shell script(s), ~76 LOC
-- **Language:** rust · **Maturity:** Scaffold
+- **Implementation:** Rust — 4 source file(s), ~786 LOC + 1 shell script(s), ~76 LOC
+- **Language:** rust · **Maturity:** Beta
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs: onboard component to fleet standard (manifest contract, license, status, interconnect) (2026-12-25)
-- **Working tree:** clean
+- **Working tree:** 8 uncommitted change(s)
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-image-viewer.git
 - **Unpushed commits:** 0
-- **Registry:** NOT in COMPONENTS.toml
+- **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** sigmaos-image-viewer
 - **Depends on:** —
 
 ## What's next
 
-- **Declared maturity:** `Scaffold`
-- **Next milestone:** Real implementation
-- **Test evidence:** Inline unit tests in src/main.rs
-- Declared next milestone: Real implementation
-- Implement the declared `[contract] provides` surface with real, tested code — no placeholders (see AGENTS.md).
+- **Declared maturity:** `Beta`
+- **Next milestone:** Pixel decode + display backend, EXIF orientation, thumbnails
+- **Test evidence:** 12 unit tests; cargo test green; live probe on system PNGs verified
+- Declared next milestone: Pixel decode + display backend, EXIF orientation, thumbnails
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development

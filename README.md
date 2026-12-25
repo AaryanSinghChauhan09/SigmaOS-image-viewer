@@ -1,32 +1,31 @@
 # SigmaOS-image-viewer
 
-Image viewer component for SigmaOS — raster image display, formats, and basic markup
+Image metadata engine for SigmaOS — decoder-free format detection and
+header parsing for PNG, JPEG, GIF, WebP, BMP, SVG, TIFF, and AVIF/HEIC.
 
-- **Category:** System
-- **Engine:** component
-- **Tier:** 1
-- **Language:** Rust
-- **Provides:** sigmaos-image-viewer
+Inspired by `gwenview`/`eog` info panels, `file`, and `exiftool`. Reads
+only the first 256 KiB of each file — no image decoding, no heavy deps.
 
-Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
-multi-repository component ecosystem.
+## Commands
+
+```sh
+sigmaos-image-viewer info <file...> [--json]
+sigmaos-image-viewer formats
+```
 
 ## Build & Test
 
 ```sh
 cargo build
-cargo test
-cargo clippy -- -D warnings
+cargo test            # 12 tests
+cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 ```
 
-## Contract
+- **Category:** Graphics
+- **Language:** Rust
+- **License:** GPL-3.0-or-later
+- **Provides:** `sigmaos-image-viewer`
 
-This component declares its interface in `COMPONENT.toml`:
-
-- `provides` — capabilities other components may depend on
-- `depends_on` — component names this component requires
-
-## License
-
-GPL-3.0-or-later — see [LICENSE](LICENSE).
+Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
+multi-repository component ecosystem.
