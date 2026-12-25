@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Decoder-free image format detection + header metadata (dimensions, MIME)
+- **Description:** Image metadata engine — decoder-free format detection + header dimensions (PNG/JPEG/GIF/WebP/BMP/SVG/TIFF/AVIF)
 - **Working State:** **Implemented — metadata engine + CLI complete**
 - **Declared Maturity:** `Beta`
 - **Test Evidence:** 12 unit tests (magic-byte detection for 8 formats, PNG IHDR/GIF LSD/BMP DIB/JPEG SOF-scan/WebP VP8X-LE24/SVG attrs+viewBox/TIFF IFD dims, probe round-trip, unknown fallback); fmt/clippy clean; verified live on real system PNGs (debian-logo 48x48, cab_extract 22x22)

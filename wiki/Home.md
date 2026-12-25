@@ -1,6 +1,6 @@
 # SigmaOS-image-viewer
 
-Image viewer component for SigmaOS — raster image display, formats, and basic markup
+Image metadata engine — decoder-free format detection + header dimensions (PNG/JPEG/GIF/WebP/BMP/SVG/TIFF/AVIF)
 
 ## Overview
 

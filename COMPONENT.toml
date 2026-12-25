@@ -4,7 +4,7 @@ tier = 1
 stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "Image viewer component for SigmaOS — raster image display, formats, and basic markup"
+description = "Image metadata engine — decoder-free format detection + header dimensions (PNG/JPEG/GIF/WebP/BMP/SVG/TIFF/AVIF)"
 upstream = []
 
 [contract]
