@@ -71,6 +71,38 @@ pub fn probe(path: &Path) -> std::io::Result<ImageInfo> {
     })
 }
 
+/// Probe all recognized image files in a directory in deterministic path order (`pix`/`xviewer` gallery parity).
+pub fn probe_directory(dir: &Path) -> std::io::Result<Vec<ImageInfo>> {
+    if dir
+        .components()
+        .any(|c| matches!(c, std::path::Component::ParentDir))
+    {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "path traversal ('..') is disallowed",
+        ));
+    }
+    let mut paths: Vec<std::path::PathBuf> = Vec::new();
+    for entry in fs::read_dir(dir)? {
+        let entry = entry?;
+        let p = entry.path();
+        if p.is_file() {
+            paths.push(p);
+        }
+    }
+    paths.sort();
+
+    let mut out = Vec::new();
+    for p in paths {
+        if let Ok(info) = probe(&p) {
+            if info.format != "unknown" {
+                out.push(info);
+            }
+        }
+    }
+    Ok(out)
+}
+
 /// Render info as text.
 pub fn render_text(info: &ImageInfo) -> String {
     use std::fmt::Write as _;
@@ -133,5 +165,31 @@ mod tests {
         assert_eq!(info.format, "unknown");
         assert!(info.width.is_none());
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn probe_directory_scans_images_and_rejects_traversal() {
+        // Arrange
+        let dir = std::env::temp_dir().join(format!("imgv-gal-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut png = b"\x89PNG\r\n\x1a\n".to_vec();
+        png.extend_from_slice(&[0, 0, 0, 13]);
+        png.extend_from_slice(b"IHDR");
+        png.extend_from_slice(&32u32.to_be_bytes());
+        png.extend_from_slice(&16u32.to_be_bytes());
+        png.extend_from_slice(&[8, 6, 0, 0, 0]);
+        std::fs::write(dir.join("a.png"), &png).unwrap();
+        std::fs::write(dir.join("notes.txt"), b"plain text").unwrap();
+
+        // Act
+        let gallery = probe_directory(&dir).unwrap();
+        let trav = probe_directory(Path::new("../gallery")).unwrap_err();
+        let _ = std::fs::remove_dir_all(&dir);
+
+        // Assert
+        assert_eq!(gallery.len(), 1);
+        assert_eq!(gallery[0].format, "png");
+        assert_eq!(trav.kind(), std::io::ErrorKind::InvalidInput);
     }
 }
