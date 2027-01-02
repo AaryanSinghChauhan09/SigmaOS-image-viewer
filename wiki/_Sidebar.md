@@ -1,6 +1,7 @@
 ## SigmaOS-image-viewer
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-image-viewer — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-image-viewer — Regression Matrix
 - [SIGMAOS-IMAGE-VIEWER_Wiki](SIGMAOS-IMAGE-VIEWER_Wiki.md) — SigmaOS-SigmaOS-image-viewer Component Wiki
 
