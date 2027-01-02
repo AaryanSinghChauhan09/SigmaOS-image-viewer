@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 use sigmaos_image_viewer::{probe, render_text, ImageInfo};
 use std::path::PathBuf;
 use std::process::ExitCode;
